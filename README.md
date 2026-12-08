@@ -21,7 +21,7 @@ Não precisa de instalação nem servidor: o app inteiro, com imagens e sons, es
 
 ## As missões
 
-Cada missão começa com uma abertura animada e tem 2 fases. O robô **Pixel** guia o aluno e oferece dicas em 3 níveis. Errar não zera nada: o aluno vê a consequência da escolha e tem uma segunda chance.
+Cada missão começa com uma abertura animada e tem no máximo 2 fases (a Missão 2 tem uma só). O robô **Pixel** guia o aluno e oferece dicas em 3 níveis. Errar não zera nada: o aluno vê a consequência da escolha e tem uma segunda chance.
 
 | Missão | O que o aluno faz | Habilidades (BNCC Computação) | Selo |
 |---|---|---|---|
