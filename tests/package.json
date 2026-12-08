@@ -1,0 +1,14 @@
+{
+  "name": "digitalquest-tests",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node digitalquest.e2e.mjs && node missoes-2-3.e2e.mjs && node missao-4.e2e.mjs",
+    "test:m1": "node digitalquest.e2e.mjs",
+    "test:m23": "node missoes-2-3.e2e.mjs",
+    "test:m4": "node missao-4.e2e.mjs"
+  },
+  "dependencies": {
+    "playwright-core": "^1.49.1"
+  }
+}

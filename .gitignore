@@ -1,0 +1,17 @@
+# Dependências dos testes
+node_modules/
+
+# Capturas de tela e registros gerados pelos testes
+tests/capturas/
+
+# Perfis de navegador e arquivos temporários de trabalho
+work/
+
+# Documento de apoio gerado à parte
+outputs/DigitalQuest-como-funciona-cada-missao.pdf
+
+# Sistema
+*.log
+Thumbs.db
+Desktop.ini
+.DS_Store

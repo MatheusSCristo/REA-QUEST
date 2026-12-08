@@ -1,0 +1,911 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DigitalQuest | Protótipo do desktop</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: "Ubuntu", "Segoe UI", system-ui, sans-serif;
+      background: #2b142e;
+      color: #fff6f4;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; }
+    h1, p, ul, ol { margin: 0; }
+
+    .desktop {
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      background:
+        radial-gradient(ellipse at 94% 91%, #ad5148 0%, transparent 51%),
+        radial-gradient(ellipse at 0% 8%, #5b3058 0%, transparent 58%),
+        linear-gradient(125deg, #221327 12%, #481c3e 65%, #713241);
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+    }
+
+    .desktop::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      background: repeating-linear-gradient(145deg, transparent 0 103px, #ffdfda11 103px 104px, transparent 104px 125px);
+      mask-image: linear-gradient(130deg, transparent 28%, black);
+      pointer-events: none;
+    }
+
+    .topbar {
+      min-height: 3.5rem;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 1rem;
+      padding: .55rem clamp(1rem, 3.3vw, 2.75rem);
+      background: #211423;
+      border-bottom: 1px solid #fff2f121;
+    }
+
+    .brand, .profile {
+      display: flex;
+      align-items: center;
+      gap: .65rem;
+      font-weight: 650;
+    }
+
+    .brand-mark {
+      width: .83rem;
+      height: .83rem;
+      border: 2px solid #ffa783;
+      border-radius: .2rem;
+      transform: rotate(45deg);
+      flex: none;
+    }
+
+    .workspace-label { color: #ebd8e5; font-size: .8rem; }
+    .profile { justify-self: end; font-size: .85rem; }
+
+    .avatar {
+      display: grid;
+      place-items: center;
+      width: 2rem;
+      height: 2rem;
+      border-radius: 50%;
+      background: #f4d1ec;
+      color: #492039;
+      font-size: .7rem;
+      font-weight: 800;
+    }
+
+    .workspace {
+      flex: 1;
+      width: min(100%, 84rem);
+      margin-inline: auto;
+      display: grid;
+      grid-template-columns: 6.5rem minmax(0, 1fr) 6.5rem;
+      align-items: center;
+      gap: 1rem;
+      padding: clamp(2rem, 6vh, 5rem) clamp(1rem, 4vw, 3.5rem);
+    }
+
+    .shortcuts, .dock {
+      padding: 0;
+      list-style: none;
+    }
+
+    .desktop-tools {
+      align-self: start;
+      min-width: 0;
+      display: grid;
+      justify-items: center;
+      gap: 1rem;
+    }
+
+    .shortcuts {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      width: 100%;
+      gap: 1.25rem;
+    }
+
+    .shortcut, .dock-item {
+      display: grid;
+      justify-items: center;
+      gap: .45rem;
+      text-align: center;
+      font-size: .75rem;
+    }
+
+    .shortcut { overflow-wrap: anywhere; }
+
+    .new-folder, .desktop-actions button, .folder-form button {
+      border: 1px solid #d9c4d6;
+      border-radius: .42rem;
+      padding: .45rem .65rem;
+      background: #fffcfa;
+      color: #43263f;
+      font: inherit;
+      font-size: .8rem;
+      cursor: pointer;
+    }
+
+    .new-folder {
+      background: #302234;
+      border-color: #f3d8ee50;
+      color: #fff6f4;
+    }
+
+    .desktop-actions {
+      display: none;
+      position: fixed;
+      inset: auto;
+      margin: 0;
+      padding: .3rem;
+      border: 1px solid #d9c4d6;
+      border-radius: .55rem;
+      background: #fffcfa;
+      box-shadow: 0 .35rem 1.25rem #170b2266;
+    }
+
+    .desktop-actions:popover-open { display: block; }
+    .desktop-actions button { border: 0; }
+    .desktop-actions button:hover { background: #f1e3ef; }
+
+    .folder-dialog {
+      width: min(24rem, calc(100% - 2rem));
+      border: 1px solid #d9c4d6;
+      border-radius: .85rem;
+      padding: 1.25rem;
+      background: #fff8f1;
+      color: #321e2c;
+      color-scheme: light;
+      box-shadow: 0 1.4rem 4rem #170b22aa;
+    }
+
+    .folder-dialog::backdrop { background: #170b2277; }
+    .folder-dialog h2 { margin: 0 0 .85rem; font-size: 1.25rem; }
+    .folder-form { display: grid; gap: .45rem; }
+    .folder-form label { font-size: .85rem; }
+    .folder-form input {
+      width: 100%;
+      border: 1px solid #b59ab2;
+      border-radius: .42rem;
+      padding: .55rem .65rem;
+      background: #fffcfa;
+      color: inherit;
+      font: inherit;
+    }
+
+    .folder-form-actions { display: flex; justify-content: end; gap: .5rem; margin-top: .4rem; }
+    .folder-form button[type="submit"] { background: #633358; border-color: #633358; color: white; }
+
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    .window {
+      width: min(100%, 38rem);
+      justify-self: center;
+      border: 1px solid #f3d8ee50;
+      border-radius: 1.05rem;
+      overflow: hidden;
+      box-shadow: 0 1.4rem 4rem #170b22aa;
+    }
+
+    .titlebar {
+      min-height: 3.25rem;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      padding-inline: 1rem;
+      background: #302234;
+    }
+
+    .titlebar p { font-size: .85rem; font-weight: 650; }
+    .window-controls { display: flex; align-items: center; gap: .35rem; justify-self: end; }
+
+    .window-controls span, .window-controls button {
+      display: grid;
+      place-items: center;
+      width: 1rem;
+      height: 1rem;
+      border-radius: 50%;
+      background: #524156;
+      color: inherit;
+      font-family: inherit;
+      font-size: .66rem;
+      line-height: 1;
+    }
+
+    .window-controls button {
+      width: 1.5rem;
+      height: 1.5rem;
+      border: 0;
+      padding: 0;
+      background: #a64838;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .window-controls button:hover { background: #bf5947; }
+
+    .mission {
+      padding: clamp(1.2rem, 4.6vw, 2.25rem);
+      background: #fff8f1;
+      color: #321e2c;
+    }
+
+    .mission-picker {
+      display: grid;
+      gap: .35rem;
+      padding: .8rem clamp(1.2rem, 4.6vw, 2.25rem);
+      border-bottom: 1px solid #e2d0df;
+      background: #f1e3ef;
+      color: #43263f;
+      font-size: .83rem;
+    }
+
+    .mission-picker select {
+      width: 100%;
+      min-height: 2.45rem;
+      padding: .35rem .55rem;
+      border: 1px solid #b59ab2;
+      border-radius: .4rem;
+      background: #fffcfa;
+      color: inherit;
+      color-scheme: light;
+      font: inherit;
+    }
+
+    .mission p.mission-grade {
+      width: fit-content;
+      margin-bottom: 1rem;
+      padding: .3rem .6rem;
+      background: #f1e3ef;
+      border-radius: .4rem;
+      color: #573353;
+      font-size: .76rem;
+      font-weight: 650;
+    }
+
+    .mission h1 {
+      font-size: clamp(1.75rem, 4.5vw, 2.6rem);
+      line-height: 1.08;
+      letter-spacing: -.038em;
+      margin-bottom: .65rem;
+    }
+
+    .mission p { color: #654f5a; line-height: 1.55; }
+
+    .steps {
+      display: grid;
+      gap: .55rem;
+      margin-top: 1.2rem;
+      padding: .9rem .9rem .9rem 2.1rem;
+      border: 1px solid #ecd9cf;
+      border-radius: .65rem;
+      background: #fbefe7;
+      font-size: .9rem;
+      line-height: 1.45;
+    }
+
+    .steps li::marker { color: #8c3c34; font-weight: 750; }
+
+    .curriculum {
+      margin-top: 1rem;
+      padding: .65rem .8rem;
+      border: 1px solid #e2d0df;
+      border-radius: .55rem;
+      background: #f5eaf3;
+      color: #43263f;
+      font-size: .85rem;
+      line-height: 1.45;
+    }
+
+    .curriculum summary { cursor: pointer; font-weight: 700; }
+    .curriculum dl { margin: .75rem 0; }
+    .curriculum dt { font-weight: 650; }
+    .curriculum dd { margin: 0 0 .5rem; }
+    .curriculum a { color: #6c305f; text-underline-offset: .18em; }
+
+    .dock {
+      display: flex;
+      justify-content: center;
+      gap: clamp(.35rem, 2vw, 1.15rem);
+      width: fit-content;
+      max-width: calc(100% - 1.5rem);
+      margin: 0 auto 1.25rem;
+      padding: .65rem clamp(.35rem, 2vw, 1.05rem);
+      border: 1px solid #fff2f13d;
+      border-radius: 1.15rem;
+      background: #251627ed;
+      box-shadow: 0 .65rem 1.6rem #1b0d225e;
+    }
+
+    .dock-item { min-width: 0; width: clamp(3.6rem, 16vw, 5rem); }
+    .dock-button {
+      display: grid;
+      justify-items: center;
+      gap: .45rem;
+      border: 0;
+      padding: 0;
+      background: none;
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .dock-button:hover, .dock-button[aria-pressed="true"] { color: #ffd2bb; }
+    .dock-button[aria-pressed="true"] { font-weight: 700; }
+    .dock-button[aria-pressed="true"] .tile { outline: 2px solid #ffb38e; outline-offset: 2px; }
+
+    .browser-toolbar {
+      display: flex;
+      gap: .45rem;
+      padding: .65rem;
+      background: #f1e3ef;
+      color: #43263f;
+    }
+
+    .browser-toolbar button, .browser-toolbar input {
+      min-height: 2.25rem;
+      border: 1px solid #cbb7ca;
+      border-radius: .4rem;
+      background: #fffcfa;
+      color: #43263f;
+      font: inherit;
+      font-size: .85rem;
+      padding: .3rem .55rem;
+    }
+
+    .browser-toolbar button { cursor: pointer; }
+    .browser-toolbar button:disabled { opacity: .55; cursor: default; }
+    .browser-toolbar input { flex: 1; min-width: 0; color-scheme: light; }
+    .browser-content h2 { margin: 0 0 .6rem; font-size: 1.55rem; }
+    .browser-links { display: grid; gap: .55rem; padding: 0; margin-top: .85rem; list-style: none; }
+    .browser-links a { color: #6c305f; text-underline-offset: .18em; }
+
+    .tile {
+      position: relative;
+      display: block;
+      width: 2.65rem;
+      height: 2.65rem;
+      border-radius: .78rem;
+      box-shadow: inset 0 0 0 1px #ffffff42, 0 .18rem .35rem #1a10203d;
+    }
+
+    .tile::before, .tile::after { content: ""; position: absolute; }
+    .folder { background: linear-gradient(145deg, #ffd49c, #ed9766); }
+    .folder::before {
+      inset: .94rem .52rem .64rem;
+      border: 2px solid #562c22;
+      border-radius: .17rem;
+    }
+    .folder::after {
+      top: .66rem;
+      left: .52rem;
+      width: .77rem;
+      height: .45rem;
+      border: 2px solid #562c22;
+      border-bottom: 0;
+      border-radius: .15rem .15rem 0 0;
+    }
+
+    .browser { background: linear-gradient(145deg, #c9dcff, #97a8e5); }
+    .browser::before { inset: .53rem; border: 2px solid #273459; border-radius: 50%; }
+    .browser::after {
+      inset: .92rem;
+      background: #273459;
+      clip-path: polygon(100% 0, 71% 71%, 0 100%, 29% 29%);
+    }
+
+    .editor { background: linear-gradient(145deg, #c8f0df, #8bc7b8); }
+    .editor::before {
+      inset: .51rem .7rem;
+      border: 2px solid #254a46;
+      border-radius: .18rem;
+    }
+    .editor::after {
+      inset: 1.03rem .96rem auto;
+      height: 2px;
+      background: #254a46;
+      box-shadow: 0 .3rem #254a46;
+    }
+
+    .flag { background: linear-gradient(145deg, #f9c4ed, #d18ac7); }
+    .flag::before {
+      inset: .54rem auto .53rem .78rem;
+      width: 2px;
+      border-radius: 2px;
+      background: #52274d;
+    }
+    .flag::after {
+      inset: .57rem .56rem 1.25rem .85rem;
+      border: 2px solid #52274d;
+      border-radius: 0 .19rem .19rem 0;
+    }
+
+    @media (max-width: 45rem) {
+      .workspace { grid-template-columns: minmax(0, 1fr); gap: 1.55rem; }
+      .shortcuts { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; }
+      .shortcut { width: 5.75rem; }
+    }
+
+    @media (max-width: 30rem) {
+      .topbar { grid-template-columns: 1fr auto; }
+      .workspace-label { display: none; }
+      .dock-item { font-size: .69rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="desktop">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"></span>DigitalQuest</div>
+      <p class="workspace-label">Área de trabalho</p>
+      <div class="profile" aria-label="Perfil de estudante: Luiza Santos">
+        <span class="avatar" aria-hidden="true">LS</span>
+        <span>Luiza S.</span>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <div class="desktop-tools">
+        <ul class="shortcuts" id="desktop-shortcuts" aria-label="Atalhos e pastas da área de trabalho">
+          <li class="shortcut"><span class="tile folder" aria-hidden="true"></span>Meus arquivos</li>
+          <li class="shortcut"><span class="tile editor" aria-hidden="true"></span>Rascunho.txt</li>
+        </ul>
+        <button class="new-folder" id="new-folder" type="button" aria-haspopup="dialog">Nova pasta</button>
+        <p class="visually-hidden" id="folder-status" role="status"></p>
+      </div>
+
+      <section class="window" id="mission-window" aria-labelledby="mission-window-title">
+        <header class="titlebar">
+          <span aria-hidden="true"></span>
+          <p id="mission-window-title">Missões</p>
+          <div class="window-controls">
+            <span aria-hidden="true">−</span>
+            <span aria-hidden="true">□</span>
+            <button type="button" data-close-window="mission-window" aria-label="Fechar Missões">×</button>
+          </div>
+        </header>
+        <div class="mission-picker">
+          <label for="mission-picker">Escolha uma disciplina</label>
+          <select id="mission-picker">
+            <option value="mission-portuguese">Língua Portuguesa</option>
+            <option value="mission-art">Arte</option>
+            <option value="mission-pe">Educação Física</option>
+            <option value="mission-english">Língua Inglesa</option>
+            <option value="mission-math">Matemática</option>
+            <option value="mission-science" selected>Ciências</option>
+            <option value="mission-geography">Geografia</option>
+            <option value="mission-history">História</option>
+            <option value="mission-religion">Ensino Religioso</option>
+            <option value="mission-computing">Computação</option>
+          </select>
+        </div>
+        <article class="mission" id="mission-portuguese" hidden>
+          <p class="mission-grade">6º e 7º anos</p>
+          <h1>Notícia da escola</h1>
+          <p>Escreva uma notícia para o mural da escola sobre um acontecimento que outras turmas precisam conhecer.</p>
+          <ol class="steps">
+            <li>Escolha um acontecimento e apure o que aconteceu, quem participou, quando e onde.</li>
+            <li>Escreva uma manchete com verbo no presente e reúna os fatos principais no primeiro parágrafo.</li>
+            <li>Complete a notícia em terceira pessoa, do fato mais importante aos detalhes. Se incluir uma fala, indique quem falou.</li>
+          </ol>
++          <details class="curriculum">
+            <summary>Referência BNCC · EF67LP10</summary>
+            <dl>
+              <dt>Prática de linguagem</dt>
+              <dd>Produção de textos no campo jornalístico-midiático</dd>
+              <dt>Recorte do objeto de conhecimento</dt>
+              <dd>Escrita de notícia impressa com manchete, lide e organização dos fatos por importância.</dd>
+            </dl>
+            <a href="https://basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf#page=166" target="_blank" rel="noopener">Consultar a BNCC do Ensino Fundamental</a>
+          </details>
+        </article>
+        <article class="mission" id="mission-art" hidden>
+          <p class="mission-grade">6º ao 9º ano</p>
+          <h1>Um cartaz, duas versões</h1>
+          <p>Experimente como cores, formas e letras mudam o que um cartaz comunica.</p>
+          <ol class="steps">
+            <li>Esboce um cartaz para divulgar uma mostra da turma.</li>
+            <li>Faça outra versão mudando o contraste das cores e a posição do título.</li>
+            <li>Mostre as duas versões a um colega e compare o que chama a atenção primeiro em cada uma.</li>
+          </ol>
++          <details class="curriculum">
+            <summary>Referência BNCC · EF69AR06</summary>
+            <dl>
+              <dt>Unidade temática</dt>
+              <dd>Artes visuais</dd>
+              <dt>Recorte do objeto de conhecimento</dt>
+              <dd>Processos de criação com esboço, experimentação e revisão de um cartaz.</dd>
+            </dl>
+            <a href="https://basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf#page=208" target="_blank" rel="noopener">Consultar a BNCC do Ensino Fundamental</a>
+          </details>
+        </article>
+        <article class="mission" id="mission-pe" hidden>
+          <p class="mission-grade">5º ano</p>
+          <h1>Um jogo para toda a turma</h1>
+          <p>Adapte um jogo conhecido para que todos os colegas possam participar.</p>
+          <ol class="steps">
+            <li>Escolha uma brincadeira popular, como amarelinha, e identifique uma regra que dificulta a participação de alguém.</li>
+            <li>Adapte a regra, o espaço ou o material e testem a versão com orientação do professor.</li>
+            <li>Conversem sobre o que mudou na participação e na segurança de cada colega. Proponham um último ajuste.</li>
+          </ol>
++          <details class="curriculum">
+            <summary>Referência BNCC · EF35EF02</summary>
+            <dl>
+              <dt>Unidade temática</dt>
+              <dd>Brincadeiras e jogos</dd>
+              <dt>Recorte do objeto de conhecimento</dt>
+              <dd>Adaptação de brincadeiras populares brasileiras para a participação segura de toda a turma.</dd>
+            </dl>
+            <a href="https://basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf#page=230" target="_blank" rel="noopener">Consultar a BNCC do Ensino Fundamental</a>
+          </details>
+        </article>
+        <article class="mission" id="mission-english" hidden>
+          <p class="mission-grade">6º ano</p>
+          <h1 lang="en">Welcome to our school!</h1>
+          <p>Com a ajuda do professor, prepare uma apresentação oral em inglês para receber uma turma visitante.</p>
+          <ol class="steps">
+            <li>Escolha três espaços da escola, como <em lang="en">library</em> e <em lang="en">classroom</em>.</li>
+            <li>Prepare uma frase em inglês para dizer o que acontece em cada espaço. Você pode começar com <em lang="en">This is our library. We read here.</em></li>
+            <li>Ensaie em dupla e apresente os espaços oralmente à turma.</li>
+          </ol>
++          <details class="curriculum">
+            <summary>Referência BNCC · EF06LI06</summary>
+            <dl>
+              <dt>Eixo</dt>
+              <dd>Oralidade</dd>
+              <dt>Recorte do objeto de conhecimento</dt>
+              <dd>Preparação e apresentação oral sobre a escola, com apoio do professor.</dd>
+            </dl>
+            <a href="https://basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf#page=250" target="_blank" rel="noopener">Consultar a BNCC do Ensino Fundamental</a>
+          </details>
+        </article>
+        <article class="mission" id="mission-math" hidden>
+          <p class="mission-grade">5º ano</p>
+          <h1>O que mais vai para a lixeira?</h1>
+          <p>Investigue quais tipos de resíduo aparecem mais no recreio e se a contagem muda de um dia para outro.</p>
+          <ol class="steps">
+            <li>Em dois recreios, conte os itens descartados nas categorias papel, plástico e restos de comida.</li>
+            <li>Monte uma tabela com as categorias nas linhas e os dias nas colunas. Faça um gráfico com duas colunas lado a lado por categoria, uma para cada dia.</li>
+            <li>Escreva o que a turma quis descobrir e uma conclusão que possa ser sustentada pelos números.</li>
+          </ol>
++          <details class="curriculum">
+            <summary>Referência BNCC · EF05MA25</summary>
+            <dl>
+              <dt>Unidade temática</dt>
+              <dd>Probabilidade e estatística</dd>
+              <dt>Recorte do objeto de conhecimento</dt>
+              <dd>Coleta e organização de dados em tabela de dupla entrada e gráfico de colunas agrupadas.</dd>
+            </dl>
+            <a href="https://basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf#page=298" target="_blank" rel="noopener">Consultar a BNCC do Ensino Fundamental</a>
+          </details>
+        </article>
+        <article class="mission" id="mission-science">
+          <p class="mission-grade">7º ano</p>
+          <h1>Da Caatinga à Mata Atlântica</h1>
+          <p>Prepare um painel para a feira de ciências que compare o ambiente e as espécies de duas paisagens brasileiras.</p>
+          <ol class="steps">
+            <li>Com os materiais da aula, compare uma área da Caatinga e outra da Mata Atlântica quanto à paisagem, à disponibilidade de água e à temperatura.</li>
+            <li>Identifique uma planta e um animal típicos de cada área. Anote uma característica observada em cada espécie.</li>
+            <li>No painel, relacione as características de cada espécie às condições do ambiente em que ela vive.</li>
+          </ol>
++          <details class="curriculum">
+            <summary>Referência BNCC · EF07CI07</summary>
+            <dl>
+              <dt>Unidade temática</dt>
+              <dd>Vida e evolução</dd>
+              <dt>Recorte do objeto de conhecimento</dt>
+              <dd>Diversidade de ecossistemas brasileiros e relações entre ambiente, flora e fauna.</dd>
+            </dl>
+            <a href="https://basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf#page=348" target="_blank" rel="noopener">Consultar a BNCC do Ensino Fundamental</a>
+          </details>
+        </article>
+        <article class="mission" id="mission-geography" hidden>
+          <p class="mission-grade">6º ano</p>
+          <h1>Mapa do entorno da escola</h1>
+          <p>Use as escalas de um mapa para estimar distâncias em linha reta entre a escola e pontos de referência próximos.</p>
+          <ol class="steps">
+            <li>Em um mapa com escalas gráfica e numérica, localize a escola e dois pontos de referência. Meça as distâncias no papel com uma régua.</li>
+            <li>Use a escala gráfica para converter a primeira medida em metros e a escala numérica para converter a segunda.</li>
+            <li>Confira uma das distâncias com a outra escala e explique como chegou ao resultado.</li>
+          </ol>
++          <details class="curriculum">
+            <summary>Referência BNCC · EF06GE08</summary>
+            <dl>
+              <dt>Unidade temática</dt>
+              <dd>Formas de representação e pensamento espacial</dd>
+              <dt>Recorte do objeto de conhecimento</dt>
+              <dd>Representação cartográfica do espaço vivido, com uso de escalas gráficas e numéricas.</dd>
+            </dl>
+            <a href="https://basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf#page=386" target="_blank" rel="noopener">Consultar a BNCC do Ensino Fundamental</a>
+          </details>
+        </article>
+        <article class="mission" id="mission-history" hidden>
+          <p class="mission-grade">5º ano</p>
+          <h1>Memória do bairro</h1>
+          <p>Faça um pequeno inventário do patrimônio cultural do bairro e descubra como ele mudou com o tempo.</p>
+          <ol class="steps">
+            <li>Registre um bem material, como uma praça ou edifício, e um bem imaterial, como uma festa ou um saber da comunidade.</li>
+            <li>Escolha um dos bens e compare duas fontes de épocas diferentes, como fotos, jornais ou relatos.</li>
+            <li>Explique uma mudança e uma permanência. Indique o que nas fontes sustenta sua comparação.</li>
+          </ol>
++          <details class="curriculum">
+            <summary>Referência BNCC · EF05HI10</summary>
+            <dl>
+              <dt>Unidade temática</dt>
+              <dd>Registros da história, linguagens e culturas</dd>
+              <dt>Recorte do objeto de conhecimento</dt>
+              <dd>Inventário de patrimônios materiais e imateriais com análise de mudanças e permanências.</dd>
+            </dl>
+            <a href="https://basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf#page=416" target="_blank" rel="noopener">Consultar a BNCC do Ensino Fundamental</a>
+          </details>
+        </article>
+        <article class="mission" id="mission-religion" hidden>
+          <p class="mission-grade">6º ano</p>
+          <h1>Símbolos e celebrações</h1>
+          <p>Investigue como narrativas, ritos e símbolos se relacionam nas celebrações de duas tradições religiosas.</p>
+          <ol class="steps">
+            <li>Escolha duas celebrações a partir dos materiais disponibilizados pelo professor.</li>
+            <li>Para cada celebração, identifique uma narrativa tradicional, um gesto ritual e um símbolo ligados à prática.</li>
+            <li>Explique, com um exemplo de cada tradição, como o rito e o símbolo remetem à narrativa. Indique as fontes consultadas.</li>
+          </ol>
++          <details class="curriculum">
+            <summary>Referência BNCC · EF06ER07</summary>
+            <dl>
+              <dt>Unidade temática</dt>
+              <dd>Crenças religiosas e filosofias de vida</dd>
+              <dt>Recorte do objeto de conhecimento</dt>
+              <dd>Relações entre narrativas sagradas, ritos e símbolos nas celebrações.</dd>
+            </dl>
+            <a href="https://basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf#page=454" target="_blank" rel="noopener">Consultar a BNCC do Ensino Fundamental</a>
+          </details>
+        </article>
+        <article class="mission" id="mission-computing" hidden>
+          <p class="mission-grade">5º ano</p>
+          <h1>Cadê o arquivo?</h1>
+          <p>Organize os materiais de um projeto e decida quando guardar uma cópia no computador ou em um serviço de armazenamento remoto.</p>
+          <ol class="steps">
+            <li>Use <strong>Nova pasta</strong> para criar as pastas <strong>Pesquisa</strong>, <strong>Imagens</strong> e <strong>Apresentação</strong> no desktop.</li>
+            <li>Escolha a pasta de <strong>slides.pptx</strong> e explique onde estaria o arquivo se fosse salvo no SSD do computador ou em um serviço de nuvem.</li>
+            <li>Imagine que a internet da escola caiu. Qual cópia você conseguiria abrir se a versão da nuvem ainda não tivesse sido baixada? Explique sua escolha.</li>
+          </ol>
++          <details class="curriculum">
+            <summary>Referência BNCC · EF05CO06</summary>
+            <dl>
+              <dt>Eixo</dt>
+              <dd>Mundo Digital</dd>
+              <dt>Recorte do objeto de conhecimento</dt>
+              <dd>Armazenamento de dados em dispositivos locais e em serviços remotos.</dd>
+            </dl>
+            <a href="https://www.gov.br/mec/pt-br/escolas-conectadas/BNCCComputaoCompletodiagramado.pdf" target="_blank" rel="noopener">Consultar o Complemento de Computação</a>
+          </details>
+        </article>
+      </section>
+
+      <section class="window" id="browser-window" aria-label="Navegador" hidden>
+        <header class="titlebar">
+          <span aria-hidden="true"></span>
+          <p>Navegador</p>
+          <div class="window-controls">
+            <button type="button" data-close-window="browser-window" aria-label="Fechar Navegador">×</button>
+          </div>
+        </header>
+        <form class="browser-toolbar" id="browser-search" role="search">
+          <button type="button" id="browser-back" aria-label="Voltar para a busca" disabled>←</button>
+          <input type="search" id="browser-query" aria-label="Buscar nas páginas de exemplo" placeholder="Buscar páginas de exemplo">
+          <button type="submit">Buscar</button>
+        </form>
+        <div class="mission browser-content">
+          <div id="browser-home">
+            <h2>Biblioteca da turma</h2>
+            <p>Escolha uma página de exemplo ou busque por assunto.</p>
+            <ul class="browser-links" id="browser-links">
+              <li><a href="#feira">Feira de ciências</a></li>
+              <li><a href="#pastas">Como organizar os arquivos</a></li>
+              <li><a href="#roteiro">Roteiro da apresentação</a></li>
+            </ul>
+            <p id="browser-empty" role="status" hidden>Nenhuma página encontrada.</p>
+          </div>
+          <article id="feira" class="sample-page" hidden>
+            <h2 tabindex="-1">Feira de ciências</h2>
+            <p>Escolha uma pergunta que sua turma consiga investigar. Registre o que vocês observaram e preparem uma apresentação para compartilhar as descobertas.</p>
+          </article>
+          <article id="pastas" class="sample-page" hidden>
+            <h2 tabindex="-1">Como organizar os arquivos</h2>
+            <p>Guarde anotações, fotos e referências na pasta Pesquisa. Use a pasta Apresentação para o roteiro e os slides. Dê nomes que ajudem seus colegas a encontrar cada arquivo.</p>
+          </article>
+          <article id="roteiro" class="sample-page" hidden>
+            <h2 tabindex="-1">Roteiro da apresentação</h2>
+            <p>Comece pela pergunta da turma. Em seguida, explique como vocês investigaram o tema, mostre os resultados e termine contando o que aprenderam.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <ul class="dock" aria-label="Aplicativos do desktop">
+        <li class="dock-item"><span class="tile folder" aria-hidden="true"></span>Arquivos</li>
+        <li class="dock-item"><button class="dock-button" type="button" aria-controls="browser-window" aria-pressed="false"><span class="tile browser" aria-hidden="true"></span>Navegador</button></li>
+        <li class="dock-item"><span class="tile editor" aria-hidden="true"></span>Editor de texto</li>
+        <li class="dock-item"><button class="dock-button" type="button" aria-controls="mission-window" aria-pressed="true"><span class="tile flag" aria-hidden="true"></span>Missões</button></li>
+      </ul>
+    </footer>
+  </div>
+  <div class="desktop-actions" id="desktop-actions" popover>
+    <button id="desktop-new-folder" type="button" aria-haspopup="dialog">Nova pasta</button>
+  </div>
+  <dialog class="folder-dialog" id="folder-dialog" aria-labelledby="folder-title">
+    <h2 id="folder-title">Nova pasta</h2>
+    <form class="folder-form" id="folder-form">
+      <label for="folder-name">Nome da pasta</label>
+      <input id="folder-name" type="text" required autofocus>
+      <div class="folder-form-actions">
+        <button type="button" id="cancel-folder">Cancelar</button>
+        <button type="submit">Criar</button>
+      </div>
+    </form>
+  </dialog>
+  <script>
+    const missionPicker = document.getElementById("mission-picker");
+    const missions = document.querySelectorAll("#mission-window article");
+
+    function showSelectedMission() {
+      missions.forEach((mission) => {
+        mission.hidden = mission.id !== missionPicker.value;
+      });
+    }
+
+    missionPicker.addEventListener("change", showSelectedMission);
+    showSelectedMission();
+
+    const windowButtons = document.querySelectorAll(".dock-button");
+    function showWindow(windowId) {
+      windowButtons.forEach((button) => {
+        const id = button.getAttribute("aria-controls");
+        const active = id === windowId;
+        button.setAttribute("aria-pressed", String(active));
+        document.getElementById(id).hidden = !active;
+      });
+    }
+
+    windowButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        showWindow(button.getAttribute("aria-controls"));
+      });
+    });
+
+    document.querySelectorAll("[data-close-window]").forEach((button) => {
+      button.addEventListener("click", () => {
+        showWindow(null);
+        document.querySelector(`.dock-button[aria-controls="${button.dataset.closeWindow}"]`).focus();
+      });
+    });
+
+    const desktop = document.querySelector(".desktop");
+    const desktopActions = document.getElementById("desktop-actions");
+    const newFolderButton = document.getElementById("new-folder");
+    const folderDialog = document.getElementById("folder-dialog");
+    const folderName = document.getElementById("folder-name");
+    const shortcuts = document.getElementById("desktop-shortcuts");
+    const folderStatus = document.getElementById("folder-status");
+
+    function openFolderDialog() {
+      if (desktopActions.hidePopover && desktopActions.matches(":popover-open")) desktopActions.hidePopover();
+      folderName.value = "Nova pasta";
+      folderName.setCustomValidity("");
+      folderDialog.showModal();
+      folderName.select();
+    }
+
+    function showDesktopActions(event) {
+      if (!event.target.matches(".desktop, .workspace")) return;
+      event.preventDefault();
+      if (!desktopActions.showPopover) {
+        openFolderDialog();
+        return;
+      }
+
+      desktopActions.showPopover();
+      desktopActions.style.left = Math.max(4, Math.min(event.clientX, window.innerWidth - desktopActions.offsetWidth - 4)) + "px";
+      desktopActions.style.top = Math.max(4, Math.min(event.clientY, window.innerHeight - desktopActions.offsetHeight - 4)) + "px";
+    }
+
+    desktop.addEventListener("click", showDesktopActions);
+    desktop.addEventListener("contextmenu", showDesktopActions);
+    newFolderButton.addEventListener("click", openFolderDialog);
+    document.getElementById("desktop-new-folder").addEventListener("click", openFolderDialog);
+    document.getElementById("cancel-folder").addEventListener("click", () => folderDialog.close());
+    folderDialog.addEventListener("close", () => newFolderButton.focus());
+    folderName.addEventListener("input", () => folderName.setCustomValidity(""));
+
+    document.getElementById("folder-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const name = folderName.value.trim();
+      const duplicate = Array.from(shortcuts.children).some((shortcut) => shortcut.textContent.trim() === name);
+      if (!name || duplicate) {
+        folderName.setCustomValidity(name ? "Já existe um item com esse nome na área de trabalho." : "Digite um nome para a pasta.");
+        folderName.reportValidity();
+        return;
+      }
+
+      const shortcut = document.createElement("li");
+      const icon = document.createElement("span");
+      shortcut.className = "shortcut";
+      icon.className = "tile folder";
+      icon.setAttribute("aria-hidden", "true");
+      shortcut.append(icon, name);
+      shortcuts.append(shortcut);
+      folderStatus.textContent = `Pasta ${name} criada.`;
+      folderDialog.close();
+    });
+
+    const home = document.getElementById("browser-home");
+    const back = document.getElementById("browser-back");
+    const query = document.getElementById("browser-query");
+    const empty = document.getElementById("browser-empty");
+    const links = document.querySelectorAll("#browser-links a");
+    let openPage = null;
+
+    function showHome() {
+      if (openPage) openPage.hidden = true;
+      openPage = null;
+      home.hidden = false;
+      back.disabled = true;
+    }
+
+    back.addEventListener("click", () => {
+      showHome();
+      query.focus();
+    });
+
+    links.forEach((link) => {
+      link.addEventListener("click", (event) => {
+        event.preventDefault();
+        openPage = document.getElementById(link.hash.slice(1));
+        home.hidden = true;
+        openPage.hidden = false;
+        back.disabled = false;
+        openPage.querySelector("h2").focus();
+      });
+    });
+
+    function searchable(text) {
+      return text.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLocaleLowerCase("pt-BR");
+    }
+
+    function filterPages() {
+      const term = searchable(query.value.trim());
+      let hasMatches = false;
+      links.forEach((link) => {
+        const page = document.getElementById(link.hash.slice(1));
+        const matches = searchable(page.textContent).includes(term);
+        link.parentElement.hidden = !matches;
+        hasMatches ||= matches;
+      });
+      empty.hidden = hasMatches;
+    }
+
+    document.getElementById("browser-search").addEventListener("submit", (event) => {
+      event.preventDefault();
+      showHome();
+      filterPages();
+    });
+    query.addEventListener("input", () => {
+      if (!openPage) filterPages();
+    });
+  </script>
+</body>
+</html>
