@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Equipe DigitalQuest. Licença MIT: veja o arquivo LICENSE, na raiz do projeto.
 // Teste de ponta a ponta do DigitalQuest — Missão 2 (Slides da Mostra) e Missão 3 (Revise antes de publicar).
 // Uso: npm install && npm run test:m23
 import path from "node:path";

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Equipe DigitalQuest. Licença MIT: veja o arquivo LICENSE, na raiz do projeto.
 // Deixa o rosto do Diretor Paulo menos fechado na pose de fala ("talk"), usada nas cenas
 // de erro e nas falas dele (pedido do responsável pelo projeto em 08/12/2026).
 //

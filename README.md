@@ -59,23 +59,57 @@ Se preferir usar outro Chromium, informe o caminho do executável na variável `
 
 ## Licença
 
+O DigitalQuest tem **duas licenças**: uma para o conteúdo didático e outra para o código.
+
+| O quê | Licença | Texto completo |
+|---|---|---|
+| Conteúdo didático original | Creative Commons CC BY-SA 4.0 | [`LICENSE-CONTEUDO`](LICENSE-CONTEUDO) |
+| Código (HTML, CSS, JavaScript e scripts) | MIT | [`LICENSE`](LICENSE) |
+| Personagens (Kenney) | CC0 1.0 | [`fontes/personagens/LICENCA-Kenney-CC0.txt`](fontes/personagens/LICENCA-Kenney-CC0.txt) |
+| Música e efeitos sonoros | CC0 1.0 | — |
+
+### Conteúdo didático: CC BY-SA 4.0
+
 [![Licença Creative Commons CC BY-SA 4.0](https://licensebuttons.net/l/by-sa/4.0/88x31.png)](https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br)
 
-O DigitalQuest está sob a licença **Creative Commons Atribuição-CompartilhaIgual 4.0 Internacional (CC BY-SA 4.0)**. Isso vale para o conteúdo didático original (missões, textos, roteiros, planejamento) e para o restante do material original deste repositório, salvo as exceções abaixo.
+O conteúdo didático original está sob a licença **Creative Commons Atribuição-CompartilhaIgual 4.0 Internacional (CC BY-SA 4.0)**. Isso inclui:
 
-Você pode copiar, distribuir, adaptar e usar o DigitalQuest, inclusive para fins comerciais, desde que:
+- os textos das missões, as histórias e as falas dos personagens;
+- os sites, as notícias e os demais materiais fictícios usados nas missões;
+- as atividades, as dicas e os comentários do Pixel;
+- o planejamento ([`outputs/PLANEJAMENTO.md`](outputs/PLANEJAMENTO.md)) e o roteiro da Missão 4.
 
-- **dê o crédito** ao DigitalQuest, informe a licença com o link e indique se fez alterações;
+Isso vale **mesmo quando o texto está escrito dentro do código**, como nos dados das missões do `DigitalQuest.html`.
+
+Você pode copiar, distribuir, adaptar e usar esse conteúdo, inclusive para fins comerciais, desde que:
+
+- **dê o crédito** ("DigitalQuest, Equipe DigitalQuest"), informe a licença com o link e indique se fez alterações;
 - **compartilhe as adaptações** sob a mesma licença (CC BY-SA 4.0).
 
-Resumo da licença em português: <https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br>. O texto legal completo está no arquivo [`LICENSE`](LICENSE).
+Resumo da licença em português: <https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br>.
 
-A licença também aparece dentro do app: na tela de entrada e embaixo das missões jogáveis, na janela Missões.
+### Código: MIT
 
-### Material de terceiros e exceções
+O código está sob a **licença MIT** (Copyright (c) 2026 Equipe DigitalQuest). Isso inclui:
+
+- a estrutura HTML, o CSS e o JavaScript do app (`outputs/DigitalQuest.html`, o protótipo `outputs/DigitalQuest-v0-prototipo.html` e o `index.html`);
+- os scripts de `ferramentas/` e de `tests/`.
+
+A MIT permite usar, copiar, modificar e distribuir o código, inclusive em projetos fechados ou comerciais, desde que o aviso de copyright e o texto da licença sejam mantidos. O código é oferecido sem garantia.
+
+O texto da MIT também está no começo do `DigitalQuest.html`, para o aviso acompanhar o arquivo quando ele circular sozinho.
+
+**Na prática:**
+
+- Quem reaproveitar o código do app com textos próprios segue a MIT no código. Os textos novos podem ter a licença que a pessoa quiser.
+- Quem adaptar as missões, as histórias ou as atividades precisa publicar a adaptação em CC BY-SA 4.0.
+
+### Material de terceiros
 
 - **Personagens:** imagens do pacote [Toon Characters 1](https://opengameart.org/content/toon-characters-1), da [Kenney](https://www.kenney.nl), sob **CC0 1.0** (domínio público). As variações de cor e os ajustes de rosto são obras derivadas, descritas no [LEIA-ME dos personagens](fontes/personagens/LEIA-ME.md).
 - **Música e efeitos sonoros:** melodia e efeitos originais, criados por síntese sonora no próprio navegador, sob **CC0 1.0**.
 - **Habilidades da BNCC:** os códigos e as descrições das habilidades são da Base Nacional Comum Curricular (Ministério da Educação), citados como referência.
 
-Dentro do app, o crédito dos personagens aparece na janela Missões, e o da música e dos efeitos, no painel de sons.
+### Dentro do app
+
+As duas licenças aparecem na tela de entrada e embaixo das missões jogáveis, na janela Missões. O crédito dos personagens também fica na janela Missões, e o da música e dos efeitos, no painel de sons.

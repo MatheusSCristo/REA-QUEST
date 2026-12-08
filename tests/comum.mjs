@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Equipe DigitalQuest. Licença MIT: veja o arquivo LICENSE, na raiz do projeto.
 // Funções comuns aos testes de ponta a ponta do DigitalQuest.
 import { chromium } from "playwright-core";
 import { fileURLToPath, pathToFileURL } from "node:url";

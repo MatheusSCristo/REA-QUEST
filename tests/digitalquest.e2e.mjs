@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Equipe DigitalQuest. Licença MIT: veja o arquivo LICENSE, na raiz do projeto.
 // Teste de ponta a ponta do DigitalQuest — base comum e Missão 1 (A Manchete Suspeita).
 // Uso: npm install && npm run test:m1
 import path from "node:path";
@@ -55,6 +57,11 @@ await etapa("Arquivo sem os “+” indevidos e com os personagens embutidos (CC
   // Licença do conteúdo do DigitalQuest (CC BY-SA 4.0, desde 08/12/2026): aparece na tela de entrada.
   assert.ok(html.includes('rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/"'), "o arquivo deveria declarar a licença CC BY-SA 4.0");
   await visivel(page.locator("#login .nota-licenca a[href*='by-sa/4.0']"));
+  // Código do app sob a licença MIT (desde 08/12/2026): o aviso completo vai no próprio arquivo,
+  // depois do <meta charset> (que precisa ficar nos primeiros 1024 bytes), e a nota da entrada cita a MIT.
+  assert.ok(html.includes("Copyright (c) 2026 Equipe DigitalQuest") && html.includes("Permission is hereby granted, free of charge"), "o arquivo deveria trazer o aviso da licença MIT");
+  assert.ok(html.indexOf('<meta charset="utf-8">') < 1024, "o <meta charset> deveria continuar no começo do arquivo");
+  await visivel(page.locator("#login .nota-licenca a[href*='license/mit']"));
   const ids = await page.evaluate(() => Object.keys(window.DigitalQuest.SPRITES));
   for (const id of ["robo", "professora", "alunoA", "alunoB", "alunoC", "alunoD", "alunoE", "alunoF", "rafa", "julia", "diretor"]) {
     assert.ok(ids.includes(id), `deveria haver o personagem ${id}`);

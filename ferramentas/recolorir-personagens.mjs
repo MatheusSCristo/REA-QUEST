@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Equipe DigitalQuest. Licença MIT: veja o arquivo LICENSE, na raiz do projeto.
 // Cria variações dos personagens da Kenney (Toon Characters 1, licença CC0) trocando
 // as cores de pele, cabelo, camisa e calça. A licença CC0 permite obras derivadas.
 //

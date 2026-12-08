@@ -41,6 +41,11 @@ Recurso Educacional Aberto que simula um computador (inspirado no Ubuntu) para e
   - A nota, com o link e o selo da licença, aparece na tela de entrada e embaixo das missões jogáveis, na janela Missões. O arquivo também declara a licença no cabeçalho.
   - Os personagens continuam da Kenney, sob CC0.
   - A nota foi incluída pelo responsável pelo projeto numa cópia do arquivo, em 08/12/2026, e trazida para este. Desde então só existe esta cópia, `outputs/DigitalQuest.html`.
+  - **Código sob MIT (08/12/2026):** a pedido do responsável pelo projeto, o código (HTML, CSS, JavaScript, `ferramentas/` e `tests/`) passou a ter licença própria: MIT, “Copyright (c) 2026 Equipe DigitalQuest”, no `LICENSE` da raiz. O texto da CC BY-SA 4.0 foi para o `LICENSE-CONTEUDO`.
+    - Os textos didáticos continuam CC BY-SA 4.0 mesmo quando estão dentro do código (dados das missões).
+    - As duas notas do app citam a MIT, e o `<head>` tem os dois `rel="license"`.
+    - O aviso completo da MIT fica num comentário no `<head>`, para acompanhar o arquivo quando ele circular sozinho. O comentário vem depois do `<meta charset>`, que precisa ficar nos primeiros 1024 bytes; o teste confere.
+    - Os scripts de `ferramentas/` e `tests/` começam com `SPDX-License-Identifier: MIT`.
 
 ## Situação da entrega
 

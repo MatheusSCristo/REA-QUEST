@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Equipe DigitalQuest. Licença MIT: veja o arquivo LICENSE, na raiz do projeto.
 // Embute as imagens de fontes/personagens no DigitalQuest.html (data URI),
 // para o app continuar funcionando offline em um único arquivo.
 // Uso: node ferramentas/embutir-personagens.mjs
