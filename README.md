@@ -6,13 +6,17 @@ As missões jogáveis foram pensadas para o 5º ano e retomam habilidades do 3º
 
 ## Como usar
 
-1. Baixe o arquivo [`outputs/DigitalQuest.html`](outputs/DigitalQuest.html).
-2. Abra o arquivo no navegador (Chrome, Edge ou Firefox).
+**Online:** acesse <https://matheusscristo.github.io/REA-QUEST/> no navegador (Chrome, Edge ou Firefox), no computador ou no celular.
 
-Não precisa de internet, instalação nem servidor: o app inteiro, com imagens e sons, está nesse único arquivo.
+**Sem internet:**
+
+1. Baixe o arquivo [`outputs/DigitalQuest.html`](outputs/DigitalQuest.html).
+2. Abra o arquivo no navegador.
+
+Não precisa de instalação nem servidor: o app inteiro, com imagens e sons, está nesse único arquivo. O `index.html` da raiz só serve para o site do GitHub Pages abrir o app.
 
 - Cada aluno entra só com o **primeiro nome e a turma**, e escolhe um personagem. Nenhum outro dado é pedido.
-- O progresso fica salvo **no navegador daquele computador**, separado por aluno.
+- O progresso fica salvo **no navegador daquele computador**, separado por aluno. Nada é enviado para servidor, nem na versão online.
 - O professor recebe o registro de cada aluno pelo resumo final (**Imprimir resumo** ou **Baixar registro (.json)**). Também pode usar **Registros deste computador**, na janela Missões, que exporta todos os alunos daquela máquina.
 
 ## As missões

@@ -5,6 +5,7 @@ Recurso Educacional Aberto que simula um computador (inspirado no Ubuntu) para e
 ## Como usar
 
 - Abra `DigitalQuest.html` direto no navegador (funciona offline, sem servidor).
+- **Online** desde 08/12/2026, pelo GitHub Pages: <https://matheusscristo.github.io/REA-QUEST/>. O `index.html` da raiz do repositório só redireciona para `outputs/DigitalQuest.html`, que continua sendo a única cópia do app. O progresso continua só no navegador de cada aluno.
 - **Entrada:** cada aluno informa **primeiro nome e turma**, e escolhe um entre **seis personagens** (tons de pele, cabelos e roupas diferentes). Não é pedido nenhum outro dado.
   - Desde 08/12/2026 a entrada não pede mais a inicial do sobrenome, a pedido do responsável pelo projeto.
   - Dois colegas com o mesmo nome na mesma turma se diferenciam pelo personagem. Nome, turma e personagem iguais são recusados com o aviso “Se for você, use Continuar. Se não for, escolha outro personagem.”
